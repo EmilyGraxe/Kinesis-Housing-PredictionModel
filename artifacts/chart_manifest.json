@@ -1,0 +1,66 @@
+{
+  "created_at": "2026-12-08T11:31:18.173307+00:00",
+  "renderer": "matplotlib 3.10.1",
+  "charts": [
+    {
+      "name": "shelter_pressure",
+      "title": "How close are shelters to reported capacity?",
+      "explanation": "Compare the occupancy lines with the dashed threshold. Each ratio is weighted by its own reported actual capacity. The threshold is illustrative.",
+      "sources": [
+        "data/processed/shelter_daily.csv",
+        "artifacts/shelter_forecasts.csv"
+      ],
+      "png": "charts/shelter_pressure.png",
+      "svg": "charts/shelter_pressure.svg"
+    },
+    {
+      "name": "shelter_backtest",
+      "title": "Did our 7-day predictions match what happened?",
+      "explanation": "The orange prediction should follow the blue actual series. The dashed line is the persistence baseline. This example does not represent every sector or horizon.",
+      "sources": [
+        "artifacts/shelter_backtest.csv",
+        "data/processed/shelter_daily.csv"
+      ],
+      "png": "charts/shelter_backtest.png",
+      "svg": "charts/shelter_backtest.svg"
+    },
+    {
+      "name": "backlog_projection",
+      "title": "How has the housing waiting list changed?",
+      "explanation": "Blue shows published history. Orange dots are forecasts and vertical bars show empirical uncertainty, without guaranteed coverage. The gray dashed line is persistence.",
+      "sources": [
+        "data/processed/waitlist.csv",
+        "artifacts/backlog_forecasts.csv"
+      ],
+      "png": "charts/backlog_projection.png",
+      "svg": "charts/backlog_projection.svg"
+    },
+    {
+      "name": "backlog_model_errors",
+      "title": "Did the backlog model beat a simple baseline?",
+      "explanation": "Compare bars within each horizon. The orange model has larger errors than persistence. Keep the baseline visible when presenting model performance.",
+      "sources": [
+        "artifacts/backlog_metrics.csv"
+      ],
+      "png": "charts/backlog_model_errors.png",
+      "svg": "charts/backlog_model_errors.svg"
+    }
+  ],
+  "snapshot_downloaded_at": "2026-12-08T11:28:56.050742+00:00",
+  "source_sha256": {
+    "artifacts/backlog_forecasts.csv": "d558558e6fe382ddd8981b597495d2f0cfbb236cba02e9dbba8888fd54e98ebe",
+    "artifacts/backlog_metrics.csv": "e2c3dc95bba59fc970a56fc1b7bb4fe1120ba17b4f436124c7383e45f1c2ba90",
+    "artifacts/shelter_backtest.csv": "f05a5dd1d7184a7b6f2d2716b764c05b8198ff5bb806c6c8dfa44fa8ff7109ef",
+    "artifacts/shelter_forecasts.csv": "898b658f5d17532b78fa83553f8eb2ccc4f550d82133dfdea1b90490b143d733",
+    "data/processed/shelter_daily.csv": "3a81143a9789bbdfde1127add769b877faaa43db7a2838e26f94990696140e10",
+    "data/processed/waitlist.csv": "9de5fa473414157bda4a5d0cca64267abefe2599bbdaa7ba1c85cd81e18a5e24"
+  },
+  "chart_code_sha256": "0edb236caaf7d25f31766d8b0ba9058586ec5d3b7758b0ecb55f6d1d08cdbcbf",
+  "windows_renderer_sha256": "e273a94a94cdbe187ef989372990991fbcb61da16d3923b63256c80b5f433588",
+  "image_sha256": {
+    "charts/shelter_pressure.png": "25aa6e5767b14c1200c4b98f8a6c779a6b97691a964ad979fcbc457d6a815a1e",
+    "charts/shelter_backtest.png": "f67ee62f4dfbf96180469f3decc6f205ec87b2d1852e2745f859f8a177187401",
+    "charts/backlog_projection.png": "af6ce445a949c94068b13ba873912e8d9411371e7b341332d1c7022f93d7ed53",
+    "charts/backlog_model_errors.png": "12f73c389be9e524ec1cda3971b74e5c8f334fd3ab140fdde193a47c0251d8fb"
+  }
+}
